@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon grid portfolio</title>
+<meta name="description" content="Personal portfolio: about me, skills, projects and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* Layout: one long scroll. Sticky status bar, glitch-name hero over a perspective grid,
+     terminal "whoami" panel, skill meters, chamfered project cards, contact block. */
+  :root {
+    --bg: #090a14;
+    --bg-2: #0e1022;
+    --panel: #12142a;
+    --line: #2a2d52;
+    --fg: #e4e8fb;
+    --muted: #8b90b8;
+    --cyan: #22e6f5;
+    --magenta: #ff2e97;
+    --yellow: #f7e83a;
+    --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+    --body: "Chakra Petch", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    z-index: 30;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { color: var(--yellow); }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+  }
+  ::selection { background: var(--magenta); color: #fff; }
+
+  /* status bar */
+  .bar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: rgba(9, 10, 20, 0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .bar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+  .sig { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+  .sig b { color: var(--cyan); font-weight: 500; }
+  .sig .dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--yellow); margin-right: 8px; box-shadow: 0 0 8px var(--yellow);
+  }
+  nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  nav a {
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--fg);
+  }
+  nav a:hover { color: var(--magenta); }
+
+  /* hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    left: -50%; right: -50%; bottom: 0; height: 55%;
+    background-image:
+      linear-gradient(var(--magenta) 1px, transparent 1px),
+      linear-gradient(90deg, var(--magenta) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: 0.22;
+    transform: perspective(380px) rotateX(62deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(0deg, #000 10%, transparent 95%);
+    -webkit-mask-image: linear-gradient(0deg, #000 10%, transparent 95%);
+  }
+  .hero .wrap { position: relative; padding-block: clamp(56px, 11vw, 120px) clamp(64px, 12vw, 130px); }
+  .kicker {
+    font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--cyan); margin: 0 0 18px;
+  }
+  .glitch {
+    position: relative;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 11vw, 6.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0 0 22px;
+    overflow-wrap: anywhere;
+  }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute; left: 0; top: 0; width: 100%;
+    overflow: hidden;
+  }
+  .glitch::before { color: var(--cyan); transform: translate(-3px, 0); clip-path: inset(0 0 58% 0); mix-blend-mode: screen; animation: slice-a 5.5s infinite steps(1); }
+  .glitch::after { color: var(--magenta); transform: translate(3px, 0); clip-path: inset(62% 0 0 0); mix-blend-mode: screen; animation: slice-b 5.5s infinite steps(1); }
+  @keyframes slice-a {
+    0%, 86%, 100% { clip-path: inset(0 0 58% 0); transform: translate(-3px, 0); }
+    88% { clip-path: inset(12% 0 40% 0); transform: translate(-9px, 0); }
+    92% { clip-path: inset(30% 0 30% 0); transform: translate(5px, 0); }
+  }
+  @keyframes slice-b {
+    0%, 84%, 100% { clip-path: inset(62% 0 0 0); transform: translate(3px, 0); }
+    87% { clip-path: inset(48% 0 18% 0); transform: translate(10px, 0); }
+    93% { clip-path: inset(70% 0 6% 0); transform: translate(-6px, 0); }
+  }
+  .tagline { font-size: clamp(1.05rem, 2.4vw, 1.4rem); max-width: 34ch; color: var(--fg); margin: 0 0 32px; text-wrap: balance; }
+  .tagline em { font-style: normal; color: var(--yellow); }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    font-family: var(--mono); font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 22px;
+    background: var(--cyan); color: #04141a;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    border: 0; cursor: pointer;
+  }
+  .btn:hover { background: var(--yellow); color: #1a1700; }
+  .btn.ghost {
+    background: var(--line); color: var(--fg);
+  }
+  .btn.ghost:hover { background: var(--magenta); color: #fff; }
+
+  /* sections */
+  section { padding-block: clamp(48px, 8vw, 88px); }
+  .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 32px; flex-wrap: wrap; }
+  .head h2 {
+    font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.3rem);
+    text-transform: uppercase; letter-spacing: 0.04em; margin: 0; font-weight: 700;
+  }
+  .head .path { font-family: var(--mono); font-size: 0.8rem; color: var(--magenta); }
+
+  /* about */
+  .about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .about p { margin: 0 0 16px; color: var(--fg); max-width: 60ch; }
+  .about p.lead { font-size: 1.15rem; }
+  .term {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 0.86rem; line-height: 1.75;
+    min-width: 0;
+  }
+  .term .tt {
+    display: flex; gap: 8px; align-items: center; padding: 10px 14px;
+    border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em;
+  }
+  .term .tt i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .term .tt i:nth-child(1) { background: var(--magenta); }
+  .term .tt i:nth-child(2) { background: var(--yellow); }
+  .term .tt i:nth-child(3) { background: var(--cyan); }
+  .term .tt span { margin-left: 6px; }
+  .term .body { padding: 14px 16px; overflow-wrap: anywhere; }
+  .term .p { color: var(--cyan); }
+  .term .k { color: var(--muted); display: inline-block; min-width: 9ch; }
+  .term .v { color: var(--fg); }
+  .cursor { display: inline-block; width: 9px; height: 1em; background: var(--yellow); vertical-align: text-bottom; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; }
+  .skill .row { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 0.84rem; margin-bottom: 8px; }
+  .skill .row span:last-child { color: var(--muted); }
+  .meter {
+    height: 10px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 8px);
+    position: relative;
+  }
+  .meter > i {
+    position: absolute; inset: 0 auto 0 0;
+    width: var(--lv);
+    background: repeating-linear-gradient(90deg, var(--cyan) 0 6px, transparent 6px 8px);
+    box-shadow: 0 0 12px rgba(34, 230, 245, 0.45);
+  }
+  .skill:nth-child(even) .meter > i {
+    background: repeating-linear-gradient(90deg, var(--magenta) 0 6px, transparent 6px 8px);
+    box-shadow: 0 0 12px rgba(255, 46, 151, 0.45);
+  }
+
+  /* projects */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .card {
+    --cut: 18px;
+    background: var(--line);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    transition: background 0.2s;
+    display: flex;
+  }
+  .card:hover { background: var(--magenta); }
+  .card .in {
+    margin: 1px;
+    flex: 1;
+    min-width: 0;
+    background: var(--panel);
+    padding: 22px 22px 24px;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card .id { font-family: var(--mono); font-size: 0.74rem; color: var(--yellow); letter-spacing: 0.12em; }
+  .card h3 { font-family: var(--display); font-size: 1.3rem; margin: 0; text-transform: uppercase; letter-spacing: 0.03em; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.96rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--cyan);
+    border: 1px solid var(--line); padding: 2px 8px; letter-spacing: 0.04em;
+  }
+  .card a.go { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* contact */
+  .contact {
+    background: var(--bg-2);
+    border-top: 1px solid var(--line);
+  }
+  .contact .big {
+    font-family: var(--display); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(1.8rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 26px; max-width: 18ch; text-wrap: balance;
+  }
+  .contact .big em { font-style: normal; color: var(--magenta); }
+  .mail {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 28px;
+  }
+  .mail code {
+    font-family: var(--mono); font-size: 1rem; color: var(--yellow);
+    background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; overflow-wrap: anywhere;
+  }
+  /* social links: four equal chamfered chips (1px outline drawn by the outer layer) */
+  .links {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    width: 100%; max-width: 760px; margin: 0; padding: 0; list-style: none;
+  }
+  .links li { min-width: 0; }
+  .links a {
+    --cut: 10px;
+    display: flex; padding: 1px; background: var(--line);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    color: var(--fg); transition: background 0.2s, color 0.2s;
+  }
+  .links a > span {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 12px 14px; background: var(--panel);
+    clip-path: inherit;
+    font-family: var(--mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .links svg { width: 18px; height: 18px; flex: none; fill: currentColor; color: var(--cyan); transition: color 0.2s; }
+  .links a:hover { background: var(--magenta); color: var(--fg); }
+  .links a:hover svg { color: var(--magenta); }
+  @media (max-width: 860px) {
+    .links { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }
+  }
+
+  footer { padding-block: 22px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .about { grid-template-columns: minmax(0, 1fr); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .skills, .grid { grid-template-columns: minmax(0, 1fr); }
+    nav { gap: 14px; }
+    .sig { display: none; }
+    .bar .wrap { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .glitch::before, .glitch::after, .cursor { animation: none; }
+  }
+</style>
+
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="sig"><span class="dot"></span>STATUS <b>ONLINE</b> // NODE 7F-2A</div>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <!-- EDIT: replace the name in both the text and data-text -->
+      <p class="kicker">// Portfolio v1.5.9</p>
+      <h1 class="glitch" data-text="Bobby Perfect">Bobby Perfect</h1>
+      <p class="tagline">Builder of things that live on screens. Currently making <em>apps, tools and worlds</em> after dark.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="head"><h2>About me</h2><span class="path">/home/you/about</span></div>
+      <div class="about">
+        <div>
+          <p class="lead">I am a passionate developer with a love for creating innovative solutions. I primarily work with Python and web technologies, with a personal history in linux system administration.</p>
+<p>I'm currently studying software development at Level 3 at college, where I'm building a solid foundation in programming and software design. I've also built a Java app for Colchester Zoo, which gave me a taste of making software for a real place and real users. Outside of college, Arch Linux is my personal operating system at home, so I'm used to setting up and looking after my own system from the ground up. Next, I want to keep growing as a developer and move into work where I can build useful software for people.</p>
+        </div>
+        <div class="term" role="img" aria-label="Terminal output summarising the owner">
+          <div class="tt"><i></i><i></i><i></i><span>whoami.sh</span></div>
+          <div class="body">
+            <div><span class="p">$</span> whoami</div>
+            <div><span class="k">name</span><span class="v">Bobby Perfect</span></div>
+            <div><span class="k">handle</span><span class="v">@kiyozushi</span></div>
+            <div><span class="k">base</span><span class="v">Braintree, England</span></div>
+            <div><span class="k">focus</span><span class="v">Linux, Python, Web Development</span></div>
+            <div><span class="k">status</span><span class="v">Open to new projects</span></div>
+            <div><span class="p">$</span> <span class="cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="background: var(--bg-2); border-block: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="head"><h2>Skills</h2><span class="path">/sys/loadout</span></div>
+      <!-- EDIT: change the names and the --lv percentages -->
+      <div class="skills">
+        <div class="skill"><div class="row"><span>Python</span><span>LVL 9/10</span></div><div class="meter"><i style="--lv:90%"></i></div></div>
+        <div class="skill"><div class="row"><span>HTML + CSS</span><span>LVL 7/10</span></div><div class="meter"><i style="--lv:70%"></i></div></div>
+        <div class="skill"><div class="row"><span>JavaScript</span><span>LVL 4/10</span></div><div class="meter"><i style="--lv:40%"></i></div></div>
+        <div class="skill"><div class="row"><span>Linux + terminal</span><span>LVL 10/10</span></div><div class="meter"><i style="--lv:100%"></i></div></div>
+        <div class="skill"><div class="row"><span>Design and layout</span><span>LVL 6/10</span></div><div class="meter"><i style="--lv:60%"></i></div></div>
+        <div class="skill"><div class="row"><span>Problem solving</span><span>LVL 10/10</span></div><div class="meter"><i style="--lv:100%"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="head"><h2>Projects</h2><span class="path">/work/archive</span></div>
+      <!-- EDIT: swap in your real projects and links -->
+      <div class="grid">
+        <article class="card"><div class="in">
+          <span class="id">PRJ-001</span>
+          <h3>Colchester Zoo staff app</h3>
+          <p>I built the front end of an Android app for Colchester Zoo staff and volunteers. Staff can post announcements, and both groups can chat privately or in a group.</p>
+          <div class="tags"><span>Android</span><span>Java</span><span>XML</span><span>Firebase</span></div>
+          <a class="go" href="https://github.com/kiyozushi/Colchester-Zoo-Volunteer-App" target="_blank" rel="noopener noreferrer" aria-label="View the Colchester Zoo app on GitHub">View on GitHub &rarr;</a>
+        </div></article>
+        <article class="card"><div class="in">
+          <span class="id">PRJ-002</span>
+          <h3>Project two</h3>
+          <p>Describe a second piece of work here. A short result or number makes it more convincing.</p>
+          <div class="tags"><span>Web</span><span>Design</span></div>
+          <a class="go" href="#projects">View project &rarr;</a>
+        </div></article>
+        <article class="card"><div class="in">
+          <span class="id">PRJ-003</span>
+          <h3>Project three</h3>
+          <p>A third project, or something you are building right now. Unfinished work counts if you explain it.</p>
+          <div class="tags"><span>Mobile</span><span>In progress</span></div>
+          <a class="go" href="#projects">View project &rarr;</a>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="head"><h2>Contact</h2><span class="path">/net/open-channel</span></div>
+      <p class="big">Have a job for a <em>runner</em>?</p>
+      <div class="mail">
+        <code id="addr">bobby.perfect4237@gmail.com</code>
+        <button class="btn" id="copy" type="button">Copy address</button>
+      </div>
+      <ul class="links" aria-label="Where to find me">
+  <li><a href="https://github.com/kiyozushi" target="_blank" rel="noopener"><span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    GitHub</span></a></li>
+  <li><a href="https://www.tiktok.com/@kiyozushi" target="_blank" rel="noopener"><span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+    TikTok</span></a></li>
+  <li><a href="https://discord.com/users/1524197276556197898" target="_blank" rel="noopener"><span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.956-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>
+    Discord</span></a></li>
+  <li><a href="https://www.instagram.com/kiyo.zushi/" target="_blank" rel="noopener"><span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 1.5h9a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-9a6 6 0 0 1-6-6v-9a6 6 0 0 1 6-6Zm0 2.1a3.9 3.9 0 0 0-3.9 3.9v9a3.9 3.9 0 0 0 3.9 3.9h9a3.9 3.9 0 0 0 3.9-3.9v-9a3.9 3.9 0 0 0-3.9-3.9h-9ZM12 6.6a5.4 5.4 0 1 1 0 10.8 5.4 5.4 0 0 1 0-10.8Zm0 2.1a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.6-3.65a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7Z"/></svg>
+    Instagram</span></a></li>
+</ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; Bobby Perfect</span>
+    <span>END OF TRANSMISSION</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById("copy");
+    var addr = document.getElementById("addr");
+    btn.addEventListener("click", function () {
+      var text = addr.textContent;
+      function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy address"; }, 1600); }
+      function fallback() {
+        var r = document.createRange();
+        r.selectNodeContents(addr);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        btn.textContent = "Selected";
+        setTimeout(function () { btn.textContent = "Copy address"; }, 1600);
+      }
+      try {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } catch (e) { fallback(); }
+    });
+  })();
+</script>
+</body>
+</html>
