@@ -237,6 +237,9 @@
     display: flex; flex-direction: column; gap: 12px;
   }
   .card .id { font-family: var(--mono); font-size: 0.74rem; color: var(--yellow); letter-spacing: 0.12em; }
+  .project-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .project-status span { color: var(--cyan); }
+  .project-status span::before { content: "✓ "; }
   .card h3 { font-family: var(--display); font-size: 1.3rem; margin: 0; text-transform: uppercase; letter-spacing: 0.03em; }
   .card p { margin: 0; color: var(--muted); font-size: 0.96rem; flex: 1; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -379,7 +382,6 @@
   <section id="projects">
     <div class="wrap">
       <div class="head"><h2>Projects</h2><span class="path">/work/archive</span></div>
-      <!-- EDIT: swap in your real projects and links -->
       <div class="grid">
         <article class="card"><div class="in">
           <span class="id">PRJ-001</span>
@@ -396,11 +398,11 @@
           <a class="go" href="#top">Back to the top &uarr;</a>
         </div></article>
         <article class="card"><div class="in">
-          <span class="id">PRJ-003</span>
-          <h3>Project three</h3>
-          <p>A third project, or something you are building right now. Unfinished work counts if you explain it.</p>
-          <div class="tags"><span>Mobile</span><span>In progress</span></div>
-          <a class="go" href="#projects">View project &rarr;</a>
+          <div class="id project-status">PRJ-003 <span>COMPLETED</span></div>
+          <h3>Kairo</h3>
+          <p>I built Kairo to adjust window gaps on my Niri desktop with a slider. It previews the config changes, backs up the file and rolls back edits if validation fails.</p>
+          <div class="tags"><span>Python</span><span>PySide6</span><span>Linux</span><span>Niri</span></div>
+          <a class="go" href="https://github.com/kiyozushi/Kairo" target="_blank" rel="noopener noreferrer" aria-label="View Kairo on GitHub">View on GitHub &rarr;</a>
         </div></article>
       </div>
     </div>
