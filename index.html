@@ -175,8 +175,8 @@ const projects = [
   ['Kyora','Kyora','A Firefox-based browser with a custom new tab. I built Canvas Studio so you can frame a landscape, pick an accent and carry it through to the tabs. The landscape here follows your portfolio theme.','JavaScript · CSS · Firefox','Kyora',null,'Kyora landscape'],
   ['Desktop','Kairo Desktop',el('#description').textContent,el('#stack').textContent,'Kairo-Desktop','desktop-Midnight','Kairo Desktop in Midnight'],
   ['Paper','Kairo Paper','My second Niri session pairs a minimal bar with a wallpaper studio. It remembers the crop and workspace icon for each wallpaper.','Python · Niri · Kitty','Kairo-Desktop#editions','paper-Midnight','Kairo Paper in Midnight'],
-  ['Manager','Kairo','A graphical editor for Niri settings and keybindings. I built a preview and rollback workflow to protect the user’s working configuration.','Python · PySide6 · Niri','Kairo','desktop-Midnight','Kairo brand artwork'],
-  ['Linux','Kairo Linux','I built a bootable Arch Linux image with a custom SDDM login and Kairo Desktop. Alpha 3 runs in a virtual machine, so I can test a fresh session without touching my daily setup.','Archiso · SDDM · QEMU','Kairo-Linux','linux-Midnight','Kairo Linux login screen in Midnight']
+  ['Linux','Kairo Linux','I built a bootable Arch Linux image with a custom SDDM login and Kairo Desktop. Alpha 3 runs in a virtual machine, so I can test a fresh session without touching my daily setup.','Archiso · SDDM · QEMU','Kairo-Linux','linux-Midnight','Kairo Linux login screen in Midnight'],
+  ['Manager','Kairo','A graphical editor for Niri settings and keybindings. I built a preview and rollback workflow to protect the user’s working configuration.','Python · PySide6 · Niri','Kairo','desktop-Midnight','Kairo brand artwork']
 ];
 let current='Midnight', selected=0;
 function choose(group, names, callback){
@@ -216,10 +216,13 @@ function setTheme(i){
   el('#theme').textContent=current;
   el('#sky').src=asset(current);
   markTheme(i);
+  el('#site').href='https://kairo-website-2lt.pages.dev/?theme='+encodeURIComponent(current);
   show(selected);
   try{localStorage.setItem('portfolio-theme',current)}catch{}
 }
 try{current=localStorage.getItem('portfolio-theme')||current}catch{}
+const incoming=new URLSearchParams(location.search).get('theme');
+if(names.includes(incoming)){current=incoming;const url=new URL(location.href);url.searchParams.delete('theme');history.replaceState(null,'',url);}
 setTheme(Math.max(0,names.indexOf(current)));
 show(0);
 </script>
