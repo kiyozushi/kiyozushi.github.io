@@ -108,7 +108,7 @@ section.wrap{padding:50px 0}.actions{gap:10px;font-size:14px}.btn{padding:11px 1
 <article><h3 id="title">Kairo Desktop</h3><p id="description">I built a Wayland session that keeps workspaces separate across monitors and matches the terminal to your desktop palette.</p>
 <small id="stack">Niri · Quickshell · QML</small><a class="link" id="source" href="https://github.com/kiyozushi/Kairo-Desktop">View source ↗</a></article>
 </div>
-<a class="link" id="site" href="https://github.com/kiyozushi/Kairo-Website">Kairo website source ↗</a>
+<a class="link" id="site" href="https://kairo-website-2lt.pages.dev/">Explore the Kairo ecosystem ↗</a>
 </section>
 <section class="wrap split" id="story">
 <div><div class="kicker">Development journey</div><h2>It started with a slider<em>.</em></h2></div>
@@ -172,11 +172,11 @@ const themes = {
 const el = selector => document.querySelector(selector);
 const asset = name => 'assets/v2/' + name + '.webp';
 const projects = [
+  ['Kyora','Kyora','A Firefox-based browser with a custom new tab. I built Canvas Studio so you can frame a landscape, pick an accent and carry it through to the tabs. The landscape here follows your portfolio theme.','JavaScript · CSS · Firefox','Kyora',null,'Kyora landscape'],
   ['Desktop','Kairo Desktop',el('#description').textContent,el('#stack').textContent,'Kairo-Desktop','desktop-Midnight','Kairo Desktop in Midnight'],
   ['Paper','Kairo Paper','My second Niri session pairs a minimal bar with a wallpaper studio. It remembers the crop and workspace icon for each wallpaper.','Python · Niri · Kitty','Kairo-Desktop#editions','paper-Midnight','Kairo Paper in Midnight'],
-  ['Kyora','Kyora','A Firefox-based browser with a custom new tab. I built Canvas Studio so you can frame a landscape, pick an accent and carry it through to the tabs. The landscape here follows your portfolio theme.','JavaScript · CSS · Firefox','Kyora',null,'Kyora landscape'],
-  ['Linux','Kairo Linux','I built a bootable Arch Linux image with a custom SDDM login and Kairo Desktop. Alpha 3 runs in a virtual machine, so I can test a fresh session without touching my daily setup.','Archiso · SDDM · QEMU','Kairo-Linux','desktop-Midnight','The desktop bundled with Kairo Linux'],
-  ['Manager','Kairo','A graphical editor for Niri settings and keybindings. I built a preview and rollback workflow to protect the user’s working configuration.','Python · PySide6 · Niri','Kairo','desktop-Midnight','Kairo Desktop, a Niri environment']
+  ['Manager','Kairo','A graphical editor for Niri settings and keybindings. I built a preview and rollback workflow to protect the user’s working configuration.','Python · PySide6 · Niri','Kairo','desktop-Midnight','Kairo Desktop, a Niri environment'],
+  ['Linux','Kairo Linux','I built a bootable Arch Linux image with a custom SDDM login and Kairo Desktop. Alpha 3 runs in a virtual machine, so I can test a fresh session without touching my daily setup.','Archiso · SDDM · QEMU','Kairo-Linux','desktop-Midnight','The desktop bundled with Kairo Linux']
 ];
 let current='Midnight', selected=0;
 function choose(group, names, callback){
@@ -202,8 +202,11 @@ function show(i){
   el('#description').textContent=description;
   el('#stack').textContent=stack;
   el('#source').href='https://github.com/kiyozushi/'+path;
-  el('#visual').src=asset(image||current);
-  el('#visual').alt=alt;
+  const visual=el('#visual');
+  const themed=image ? image.replace(/-Midnight$/, '-'+current) : current;
+  visual.onerror=()=>{visual.onerror=null;visual.src=asset(image||current);visual.alt=alt;};
+  visual.src=asset(themed);
+  visual.alt=image ? alt.replace('Midnight',current) : alt+' in '+current;
   markProject(i);
 }
 function setTheme(i){
@@ -212,7 +215,7 @@ function setTheme(i){
   el('#theme').textContent=current;
   el('#sky').src=asset(current);
   markTheme(i);
-  if(selected===2) show(selected);
+  show(selected);
   try{localStorage.setItem('portfolio-theme',current)}catch{}
 }
 try{current=localStorage.getItem('portfolio-theme')||current}catch{}
