@@ -76,6 +76,17 @@ section.wrap{padding:50px 0}.actions{gap:10px;font-size:14px}.btn{padding:11px 1
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.picker button{transition:none}}
 @media(max-width:365px){nav{gap:10px}.github{font-size:12px;white-space:nowrap;padding:5px 7px}header{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){#sky{animation:drift 30s ease-in-out infinite alternate}@keyframes drift{to{transform:scale(1.045)}}}
+
+#kokei{--film:#76edaf;display:grid;grid-template-columns: .85fr 1.4fr;gap:5%;align-items:center}
+#kokei .kicker,#kokei a,#kokei em{color:var(--film)}
+#kokei figure{margin:0;min-width:0}
+#kokei img{display:block;width:100%;height:auto;border:1px solid #ffffff24}
+#kokei figcaption{font:12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase;color:#c7c4cc;margin-top:12px}
+#kokei a:hover{text-decoration:underline}
+#kokei .links{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
+@media(max-width:900px){#kokei{grid-template-columns:1fr;gap:28px}}
+@media(max-width:600px){nav a[href="#about"]{display:none}}
+@media(max-width:440px){nav a[href="#contact"]{display:none}}
 </style>
 </head>
 <body>
@@ -84,7 +95,7 @@ section.wrap{padding:50px 0}.actions{gap:10px;font-size:14px}.btn{padding:11px 1
 <div class="wrap">
 <header>
 <a class="logo" href="#top" aria-label="en. home">en<em>.</em></a>
-<nav><a href="#work">Work</a><a href="#story">Journey</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav><a href="#work">Work</a><a href="#story">Journey</a><a href="#kokei">Kōkei</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <a class="github" href="https://github.com/kiyozushi">GitHub ↗</a>
 </header>
 <div class="intro">
@@ -110,13 +121,26 @@ section.wrap{padding:50px 0}.actions{gap:10px;font-size:14px}.btn{padding:11px 1
 </div>
 <a class="link" id="site" href="https://kairo-website-2lt.pages.dev/">Explore the Kairo ecosystem ↗</a>
 </section>
+<section class="wrap" id="kokei" aria-labelledby="kokei-title">
+<div>
+<div class="kicker">Desktop design &nbsp; / &nbsp; Alpha 01</div>
+<h2 id="kokei-title">Kairo Kōkei<em>.</em></h2>
+<p>For my third Niri session, I started with a photograph. The green of a Kyoto shopfront became the accent for Phosphor, right down to the terminal prompt.</p>
+<p style="margin-top:14px">I built Kōkei Studio around a contact sheet. You can compare six frames, bring in your own photos and preview changes before applying them.</p>
+<small>Quickshell · QML · Python · PySide6</small>
+<div class="links"><a class="link" id="explore-kokei" href="https://kairo-website-2lt.pages.dev/#kokei">Explore Kōkei ↗</a><a class="link" href="https://github.com/kiyozushi/Kairo-Desktop/tree/main/kokei">View source ↗</a></div>
+</div>
+<figure><a href="assets/v2/kokei-studio.webp"><img loading="lazy" width="1920" height="1080" src="assets/v2/kokei-studio.webp" alt="Kōkei Studio showing the six photographs, with Phosphor selected and a live desktop preview"></a>
+<figcaption>02 &nbsp; / &nbsp; Phosphor &nbsp; · &nbsp; Kōkei Studio</figcaption></figure>
+</section>
 <section class="wrap split" id="story">
 <div><div class="kicker">Development journey</div><h2>It started with a slider<em>.</em></h2></div>
 <div>
 <details open><summary>01 / A safer way to edit Niri</summary><p>I wanted to adjust window gaps without editing a config by hand. The tricky part was keeping a working desktop if a change failed. Kairo previews the edit, backs up the file and restores it if validation fails.</p></details>
-<details><summary>02 / Two desktop sessions</summary><p>Desktop and Paper share a palette system, but each has its own layout. Separate login sessions let me experiment with both while keeping my everyday setup intact.</p></details>
+<details><summary>02 / Building Desktop and Paper</summary><p>Desktop and Paper share a palette system, but each has its own layout. Separate login sessions let me experiment with both while keeping my everyday setup intact.</p></details>
 <details><summary>03 / Booting a live ISO</summary><p>I packaged the desktop on an Arch Linux live image and tested the full path in QEMU, from the SDDM theme picker to logging out and back in.</p></details>
 <details><summary>04 / Bringing the palette to Kyora</summary><p>In my Firefox-based browser, Canvas Studio samples a wallpaper and matches the toolbar and tabs to it. Browser styles stay separate from the websites you visit. Try the six landscapes at the top of this page.</p></details>
+<details><summary>05 / Testing Kōkei on a clean install</summary><p>I tested installation, updates, removal and reinstallation in an Arch Linux VM. A recording shortcut still depended on scripts from my own machine, so I built Kōkei a recorder with monitor selection and optional desktop audio.</p></details>
 </div>
 </section>
 <section class="wrap split" id="about">
@@ -217,6 +241,7 @@ function setTheme(i){
   el('#sky').src=asset(current);
   markTheme(i);
   el('#site').href='https://kairo-website-2lt.pages.dev/?theme='+encodeURIComponent(current);
+  el('#explore-kokei').href=el('#site').href+'#kokei';
   show(selected);
   try{localStorage.setItem('portfolio-theme',current)}catch{}
 }
